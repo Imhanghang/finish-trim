@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成片微调</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="brand">
+      <div>
+        <h1>成片微调</h1>
+        <p class="sub">给成片补一点自然质感，顺手整理文件里的信息</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="browser-tip" id="browserTip">建议用浏览器打开，体验更流畅</div>
+
+  <section class="card drop" id="drop">
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+    <div class="drop-inner">
+      <div class="drop-icon">＋</div>
+      <div class="drop-title">把图片拖到这里，或点击选择</div>
+      <div class="drop-note">支持常见图片格式，单张建议 60 MB 以内，选好直接处理</div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="controls">
+    <div class="row">
+      <div class="field grow">
+        <label>微调强度 <span class="val" id="strengthVal">0.55</span></label>
+        <input type="range" id="strength" min="0" max="1" step="0.05" value="0.55">
+        <div class="hint">越大，画面越自然。建议先用默认值，再按效果加减。</div>
+      </div>
+      <div class="field">
+        <label>输出格式</label>
+        <select id="format">
+          <option value="jpeg">JPG（推荐）</option>
+          <option value="png">PNG</option>
+          <option value="webp">WebP</option>
+        </select>
+      </div>
+      <div class="field" id="qualityWrap">
+        <label>画质 <span class="val" id="qualityVal">92</span></label>
+        <input type="range" id="quality" min="70" max="100" step="1" value="92">
+      </div>
+      <div class="field">
+        <label>处理方式</label>
+        <select id="mode">
+          <option value="grain">微调质感</option>
+          <option value="screen">截屏重拍</option>
+        </select>
+      </div>
+    </div>
+    <div class="row actions">
+      <button class="btn primary" id="run" disabled>开始微调</button>
+      <button class="btn ghost" id="reset">换一张图</button>
+      <span class="status" id="status"></span>
+    </div>
+  </section>
+
+  <section class="grid hidden" id="result">
+    <div class="card preview">
+      <div class="preview-head"><h2>处理前</h2><span class="meta" id="beforeMeta"></span></div>
+      <div class="imgbox"><img id="beforeImg" alt="处理前"></div>
+      <div class="tags" id="beforeTags"></div>
+    </div>
+    <div class="card preview">
+      <div class="preview-head"><h2>处理后</h2><span class="meta" id="afterMeta"></span></div>
+      <div class="imgbox"><img id="afterImg" alt="处理后"></div>
+      <div class="save-hint hidden" id="saveHint">长按图片保存到相册</div>
+      <div class="tags" id="afterTags"></div>
+    </div>
+  </section>
+
+  <section class="card note">
+    <div class="note-title">使用说明</div>
+    <ul>
+      <li>对外发布时，请按所在平台的规则主动声明内容由 AI 生成。</li>
+      <li>本工具仅供内部使用。</li>
+    </ul>
+  </section>
+</main>
+<script src="trim-core.js"></script>
+<script src="finish-exif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
